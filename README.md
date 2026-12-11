@@ -88,6 +88,7 @@ Si aparece **"Todo instalado correctamente"**, ya puedes usar el script.
 | `command not found: pip3` | Usa `python3 -m pip install -r requirements.txt` (en Windows: `python -m pip install -r requirements.txt`). |
 | `Permission denied` al instalar | Agrega `--user` al final: `pip3 install --user -r requirements.txt` |
 | `externally-managed-environment` (Linux / Homebrew) | Crea un entorno virtual: `python3 -m venv venv`, luego `source venv/bin/activate` y después `pip install -r requirements.txt` |
+| `can't find '__main__' module in '...Auditoria_FUAs'` | Le pasaste a Python una **carpeta** en vez del archivo. Escribe el nombre completo con `.py`: `python Auditoria_FUAs.py`. Si `Auditoria_FUAs` es una carpeta (por ejemplo, porque descomprimiste el proyecto ahí), entra primero con `cd Auditoria_FUAs` y vuelve a ejecutar el script. |
 | `FileNotFoundError: No such file or directory` | El Excel no está en la carpeta del script o el nombre está mal escrito. Usa **TAB** para autocompletarlo. |
 | `PermissionError` al guardar `AUDITORIA FUAS.xlsx` | El Excel de resultados está abierto. Ciérralo y vuelve a ejecutar el script. |
 | Los colores salen como `[1;31m` | La terminal no soporta colores. En Windows usa **Windows Terminal** o **PowerShell**. |
