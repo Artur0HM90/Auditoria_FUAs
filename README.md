@@ -157,5 +157,5 @@ Esto significa que:
 
 El texto legal completo está en el archivo [LICENSE](LICENSE) y en https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es
 
-© 2026 [HURTADO MENDEZ Arturo]
+© 2026 HURTADO MENDEZ Arturo
 # Auditoria_FUAs

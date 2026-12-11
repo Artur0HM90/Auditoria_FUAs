@@ -1,0 +1,39 @@
+# ===============================================
+# Datos de pacientes (información sensible)
+# Los reportes y resultados NO se deben subir
+# ===============================================
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+
+# Archivos temporales de Excel (cuando el archivo está abierto)
+~$*
+
+# ===============================================
+# Python
+# ===============================================
+__pycache__/
+*.py[cod]
+
+# Entornos virtuales
+venv/
+.venv/
+env/
+
+# ===============================================
+# Sistema operativo
+# ===============================================
+# macOS
+.DS_Store
+._*
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# ===============================================
+# Editores
+# ===============================================
+.vscode/
+.idea/
