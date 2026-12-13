@@ -5,7 +5,11 @@
 *.xlsx
 *.xls
 *.xlsm
+*.xlsb
+*.ods
 *.csv
+
+# Reporte generado por el script (AUDITORIA FUAS.xlsx) ya cubierto por *.xlsx
 
 # Archivos temporales de Excel (cuando el archivo está abierto)
 ~$*
