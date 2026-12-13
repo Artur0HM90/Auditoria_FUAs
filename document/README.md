@@ -53,12 +53,12 @@ Abre la terminal **dentro de la carpeta del script** y ejecuta:
 
 **macOS / Linux**
 ```bash
-pip3 install -r requirements.txt
+pip3 install -r document/requirements.txt
 ```
 
 **Windows**
 ```bash
-pip install -r requirements.txt
+pip install -r document/requirements.txt
 ```
 
 También puedes instalarlas una por una:
@@ -85,9 +85,9 @@ Si aparece **"Todo instalado correctamente"**, ya puedes usar el script.
 |-------|----------|
 | `ModuleNotFoundError: No module named 'pandas'` (o `'openpyxl'`) | Faltan librerías. Repite el **Paso 2**. |
 | `command not found: python3` o `"python" no se reconoce...` | Python no está instalado o no está en el PATH. Repite el **Paso 1**. En Windows, reinstálalo marcando **"Add Python to PATH"**. |
-| `command not found: pip3` | Usa `python3 -m pip install -r requirements.txt` (en Windows: `python -m pip install -r requirements.txt`). |
-| `Permission denied` al instalar | Agrega `--user` al final: `pip3 install --user -r requirements.txt` |
-| `externally-managed-environment` (Linux / Homebrew) | Crea un entorno virtual: `python3 -m venv venv`, luego `source venv/bin/activate` y después `pip install -r requirements.txt` |
+| `command not found: pip3` | Usa `python3 -m pip install -r document/requirements.txt` (en Windows: `python -m pip install -r document/requirements.txt`). |
+| `Permission denied` al instalar | Agrega `--user` al final: `pip3 install --user -r document/requirements.txt` |
+| `externally-managed-environment` (Linux / Homebrew) | Crea un entorno virtual: `python3 -m venv venv`, luego `source venv/bin/activate` y después `pip install -r document/requirements.txt` |
 | `can't find '__main__' module in '...Auditoria_FUAs'` | Le pasaste a Python una **carpeta** en vez del archivo. Escribe el nombre completo con `.py`: `python Auditoria_FUAs.py`. Si `Auditoria_FUAs` es una carpeta (por ejemplo, porque descomprimiste el proyecto ahí), entra primero con `cd Auditoria_FUAs` y vuelve a ejecutar el script. |
 | `FileNotFoundError: No such file or directory` | El Excel no está en la carpeta del script o el nombre está mal escrito. Usa **TAB** para autocompletarlo. |
 | `PermissionError` al guardar `AUDITORIA FUAS.xlsx` | El Excel de resultados está abierto. Ciérralo y vuelve a ejecutar el script. |
