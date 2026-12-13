@@ -9,27 +9,100 @@ import glob
 
 warnings.filterwarnings("ignore", category=UserWarning)
 
-# ---- AUTOCOMPLETADO CON TAB (macOS / Linux; en Windows se omite) ----
-try:
-    import readline
-
-    def completar(texto, estado):
-        opciones = glob.glob(texto + "*")
-        return opciones[estado] if estado < len(opciones) else None
-
-    readline.set_completer(completar)
-    readline.parse_and_bind("tab: complete")
-except ImportError:
-    pass
-# --------------------------------
+import os
+import sys
 
 # Activar colores ANSI en la terminal de Windows
-import os
 if os.name == "nt":
     os.system("")
 
+
+# ---- AUTOCOMPLETADO DE NOMBRES DE ARCHIVO CON TAB ----
+def opciones_archivo(texto):
+    """Archivos y carpetas que empiezan con el texto escrito (carpetas con / al final)."""
+    opciones = sorted(glob.glob(glob.escape(texto) + "*"))
+    return [o + os.sep if os.path.isdir(o) else o for o in opciones]
+
+
+def prefijo_comun(opciones):
+    prefijo = os.path.commonprefix(opciones)
+    if os.name == "nt":
+        # En Windows los nombres no distinguen mayúsculas: comparar sin ellas
+        bajos = os.path.commonprefix([o.lower() for o in opciones])
+        prefijo = opciones[0][:len(bajos)]
+    return prefijo
+
+
+def input_windows(mensaje):
+    """input() con autocompletado por TAB para la consola de Windows (usa msvcrt)."""
+    import msvcrt
+
+    sys.stdout.write(mensaje)
+    sys.stdout.flush()
+    texto = ""
+    ultimo_tab = False
+    while True:
+        tecla = msvcrt.getwch()
+        if tecla in ("\r", "\n"):
+            sys.stdout.write("\n")
+            return texto
+        if tecla == "\x03":  # Ctrl+C
+            raise KeyboardInterrupt
+        if tecla in ("\x00", "\xe0"):  # flechas / teclas especiales: ignorar
+            msvcrt.getwch()
+            continue
+        if tecla == "\b":
+            if texto:
+                texto = texto[:-1]
+                sys.stdout.write("\b \b")
+        elif tecla == "\t":
+            opciones = opciones_archivo(texto)
+            if len(opciones) == 1:
+                agregado = opciones[0]
+            elif opciones:
+                agregado = prefijo_comun(opciones)
+                if ultimo_tab or len(agregado) <= len(texto):
+                    # Segundo TAB: mostrar las opciones posibles
+                    sys.stdout.write("\n" + "    ".join(opciones) + "\n" + mensaje + texto)
+            else:
+                agregado = texto
+            if len(agregado) > len(texto):
+                # Reescribir la línea con el nombre completado
+                sys.stdout.write("\b \b" * len(texto) + agregado)
+                texto = agregado
+            ultimo_tab = True
+            sys.stdout.flush()
+            continue
+        elif tecla.isprintable():
+            texto += tecla
+            sys.stdout.write(tecla)
+        ultimo_tab = False
+        sys.stdout.flush()
+
+
+def pedir_archivo(mensaje):
+    if os.name == "nt" and sys.stdin.isatty():
+        return input_windows(mensaje)
+    try:
+        import readline
+
+        def completar(texto, estado):
+            opciones = opciones_archivo(texto)
+            return opciones[estado] if estado < len(opciones) else None
+
+        readline.set_completer_delims("")  # permitir nombres con espacios
+        readline.set_completer(completar)
+        if "libedit" in (readline.__doc__ or ""):
+            readline.parse_and_bind("bind ^I rl_complete")  # Python de Apple (libedit)
+        else:
+            readline.parse_and_bind("tab: complete")
+    except ImportError:
+        pass
+    return input(mensaje)
+# ------------------------------------------------------
+
 # Pedir nombre del archivo
-archivo = input("Ingresa el nombre del archivo de Excel: ").strip()
+archivo = pedir_archivo("Ingresa el nombre del archivo de Excel: ").strip().strip('"')
 
 # Leer Excel sin encabezado y ubicar la fila donde empieza la tabla ("FUA")
 crudo = pd.read_excel(archivo, header=None, dtype=str)
